@@ -1,0 +1,8 @@
+CREATE TABLE tarefas (
+    id UUID DEFAULT RANDOM_UUID() PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    projeto_id UUID NOT NULL,
+    data_criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_projeto FOREIGN KEY (projeto_id) REFERENCES projetos(id) ON DELETE CASCADE
+);

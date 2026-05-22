@@ -1,0 +1,18 @@
+package com.joaoev.apirestexemplo.exceptions;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+import java.util.UUID;
+
+@ResponseStatus(HttpStatus.NOT_FOUND)
+public class ResourceNotFoundException extends RuntimeException {
+
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+
+    public ResourceNotFoundException(String resourceName, UUID id) {
+        super(String.format("%s não encontrado com id: %s", resourceName, id));
+    }
+}
